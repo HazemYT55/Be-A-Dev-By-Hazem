@@ -16,7 +16,7 @@
     d.appendChild(el("p", "", p.detail)); d.appendChild(el("p", "note", STATUS[p.status].note)); c.appendChild(d);
     var a = el("div", "actions");
     if (p.url) a.appendChild(link("Open " + p.name, p.url)); else a.appendChild(el("span", "na", "No page to open yet"));
-    if (p.repo) a.appendChild(link(p.status === "draft" ? "GitHub repo (app not pushed)" : "GitHub repo", p.repo));
+    if (p.repo) a.appendChild(link("GitHub repo", p.repo));
     c.appendChild(a); return c;
   }
   function render() {
@@ -30,7 +30,7 @@
     document.getElementById("count").textContent = n + " of " + PROJECTS.length + " projects";
   }
   var f = document.getElementById("filters");
-  [["all", "All"], ["live", "Live"], ["repo", "Public repo only"], ["draft", "Draft, not published"]].forEach(function (s) {
+  [["all", "All"], ["live", "Live"], ["repo", "Public repo only"]].forEach(function (s) {
     var b = el("button", "chip", s[1]); b.type = "button"; b.setAttribute("aria-pressed", s[0] === "all");
     b.addEventListener("click", function () { state.status = s[0]; [].forEach.call(f.children, function (x) { x.setAttribute("aria-pressed", x === b); }); render(); });
     f.appendChild(b);
